@@ -1,0 +1,113 @@
+@model StudentListViewModel
+@{
+    ViewData["Title"] = "Студенттер тізімі";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Студенттер тізімі</h1>
+    <a asp-action="Create" class="btn btn-primary">Жаңа студент қосу</a>
+</div>
+
+@if (TempData["Success"] is string successMessage)
+{
+    <div class="alert alert-success">@successMessage</div>
+}
+
+<form method="get" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-md-7">
+        <input type="text" name="searchString" value="@Model.SearchString" maxlength="100"
+               class="form-control" placeholder="Аты, тегі немесе мамандығы бойынша іздеу..." />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Іздеу</button>
+        @if (!string.IsNullOrEmpty(Model.SearchString))
+        {
+            <a asp-action="Index" class="btn btn-outline-secondary">Тазалау</a>
+        }
+    </div>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.SearchString))
+{
+    <p class="text-muted">
+        «<strong>@Model.SearchString</strong>» бойынша табылғаны: <strong>@Model.TotalCount</strong>
+    </p>
+}
+
+@if (!Model.Students.Any())
+{
+    <div class="alert alert-info">
+        @if (string.IsNullOrEmpty(Model.SearchString))
+        {
+            <text>Тізім бос. Алғашқы студентті қосыңыз.</text>
+        }
+        else
+        {
+            <text>Ештеңе табылмады. Басқа сөзбен іздеп көріңіз немесе іздеуді тазалаңыз.</text>
+        }
+    </div>
+}
+else
+{
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th style="width:70px;">Аватар</th>
+                <th>Аты</th>
+                <th>Тегі</th>
+                <th>Мамандығы</th>
+                <th style="width:230px;"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in Model.Students)
+            {
+                <tr>
+                    <td>
+                        <partial name="_Avatar" model="new AvatarViewModel(student.ProfileImagePath, student.FirstName, student.LastName, 48)" />
+                    </td>
+                    <td>@student.FirstName</td>
+                    <td>@student.LastName</td>
+                    <td>@student.Specialty</td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@student.Id" class="btn btn-sm btn-outline-secondary">Профиль</a>
+                        <a asp-action="Edit" asp-route-id="@student.Id" class="btn btn-sm btn-outline-primary">Өзгерту</a>
+                        <a asp-action="Delete" asp-route-id="@student.Id" class="btn btn-sm btn-outline-danger">Жою</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav aria-label="Беттер">
+            <ul class="pagination">
+                <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                    <a class="page-link" asp-action="Index"
+                       asp-route-pageNumber="@(Model.PageNumber - 1)"
+                       asp-route-searchString="@Model.SearchString">Алдыңғы</a>
+                </li>
+
+                @for (var i = 1; i <= Model.TotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                        <a class="page-link" asp-action="Index"
+                           asp-route-pageNumber="@i"
+                           asp-route-searchString="@Model.SearchString">@i</a>
+                    </li>
+                }
+
+                <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                    <a class="page-link" asp-action="Index"
+                       asp-route-pageNumber="@(Model.PageNumber + 1)"
+                       asp-route-searchString="@Model.SearchString">Келесі</a>
+                </li>
+            </ul>
+        </nav>
+    }
+
+    <p class="text-muted small">
+        Бет @Model.PageNumber / @Model.TotalPages. Барлығы: @Model.TotalCount жазба, әр бетте ең көбі @Model.PageSize.
+    </p>
+}

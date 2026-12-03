@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+# Жүктелген аватарлар репозиторийге кірмейді
+wwwroot/uploads/avatars/*
+!wwwroot/uploads/avatars/.gitkeep

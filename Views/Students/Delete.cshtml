@@ -1,0 +1,16 @@
+@model Student
+@{
+    ViewData["Title"] = "Студентті жою";
+}
+
+<h1 class="h3 mb-3">Студентті жою</h1>
+
+<div class="alert alert-warning">
+    <strong>@Model.FirstName @Model.LastName</strong> (@Model.Specialty) жазбасын жойғыңыз келетініне сенімдісіз бе?
+    Аватар файлы да жойылады.
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Иә, жою</button>
+    <a asp-action="Index" class="btn btn-secondary">Бас тарту</a>
+</form>

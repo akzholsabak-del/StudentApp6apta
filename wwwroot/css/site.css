@@ -1,0 +1,16 @@
+.avatar-img {
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid #dee2e6;
+    display: inline-block;
+}
+
+.avatar-fallback {
+    display: inline-block;
+    text-align: center;
+    border-radius: 50%;
+    background: #6c757d;
+    color: #fff;
+    font-weight: 600;
+    user-select: none;
+}

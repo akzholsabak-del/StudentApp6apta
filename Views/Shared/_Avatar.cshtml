@@ -1,0 +1,22 @@
+@model AvatarViewModel
+@{
+    var first = string.IsNullOrWhiteSpace(Model.FirstName) ? string.Empty : Model.FirstName.Trim().Substring(0, 1);
+    var last = string.IsNullOrWhiteSpace(Model.LastName) ? string.Empty : Model.LastName.Trim().Substring(0, 1);
+    var initials = (first + last).ToUpperInvariant();
+    if (initials.Length == 0)
+    {
+        initials = "?";
+    }
+    var size = Model.Size;
+    var fontSize = size / 2.5;
+}
+@if (!string.IsNullOrEmpty(Model.Path))
+{
+    <img src="@Url.Content("~/" + Model.Path)" alt="Аватар" class="avatar-img"
+         style="width:@(size)px;height:@(size)px;" />
+}
+else
+{
+    <span class="avatar-fallback" title="Аватар жоқ"
+          style="width:@(size)px;height:@(size)px;line-height:@(size)px;font-size:@((int)fontSize)px;">@initials</span>
+}

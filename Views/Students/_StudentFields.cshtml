@@ -1,0 +1,38 @@
+@model StudentFormViewModel
+
+<div class="mb-3">
+    <label asp-for="FirstName" class="form-label"></label>
+    <input asp-for="FirstName" class="form-control" />
+    <span asp-validation-for="FirstName" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="LastName" class="form-label"></label>
+    <input asp-for="LastName" class="form-control" />
+    <span asp-validation-for="LastName" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Specialty" class="form-label"></label>
+    <input asp-for="Specialty" class="form-control" />
+    <span asp-validation-for="Specialty" class="text-danger"></span>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.ProfileImagePath))
+{
+    <div class="mb-3">
+        <div class="form-label">Ағымдағы аватар</div>
+        <partial name="_Avatar" model="new AvatarViewModel(Model.ProfileImagePath, Model.FirstName, Model.LastName, 96)" />
+        <div class="form-check mt-2">
+            <input asp-for="RemoveAvatar" class="form-check-input" />
+            <label asp-for="RemoveAvatar" class="form-check-label"></label>
+        </div>
+    </div>
+}
+
+<div class="mb-3">
+    <label asp-for="Avatar" class="form-label"></label>
+    <input asp-for="Avatar" type="file" class="form-control" accept="image/jpeg,image/png" />
+    <span asp-validation-for="Avatar" class="text-danger"></span>
+    <div class="form-text">Рұқсат етілген форматтар: JPG, JPEG, PNG. Файл өлшемі — ең көбі 2 МБ.</div>
+</div>
